@@ -1,8 +1,12 @@
 package br.com.alura.comex.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+
+@Entity
 public class Categoria {
 
-    private Long id;
+    @Id private Long id;
     private String nome;
 
     public Categoria(String nome) {
