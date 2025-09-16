@@ -3,6 +3,7 @@ package br.com.alura.comex.controller;
 import br.com.alura.comex.model.Categoria;
 import br.com.alura.comex.service.CategoriaService;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Size;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -26,7 +27,7 @@ public class CategoriaController {
 
         if(result.hasErrors()) {
             FieldError fieldError = result.getFieldError("nome");
-            String mensagem = (fieldError != null) ? fieldError.getDefaultMessage() : "getFieldError(\"nome\") retornou null";
+            String mensagem = (fieldError != null) ? "Erro: campo nome " + fieldError.getDefaultMessage() : "Erro: no campo nome, getFieldError(\"nome\") retornou null";
             return new ResponseEntity<>(mensagem, HttpStatus.BAD_REQUEST);
         }
 
