@@ -1,25 +1,32 @@
 package br.com.alura.comex.model;
 
+import org.hibernate.validator.constraints.Length;
+
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
 
 
 @Entity
 public class Categoria {
 
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(unique = true)
     @Id private Long id;
 
-    @Size(min = 2, message = "nome da categoria precisa ter no mínimo 2 caracteres")
-    @Size(max = 255, message = "nome da categoria precisa ter no máximo 255 caracteres")
+    @NotNull(message = "nome da categoria não pode ser nulo")
+    @NotBlank(message = "nome da categoria não pode ser vazio")
+    @Length(min = 2, message = "nome da categoria precisa ter no mínimo 2 caracteres")
+    @Length(max = 255, message = "nome da categoria precisa ter no máximo 255 caracteres")
+    @Column(unique = true)
     @NotNull @NotBlank private String nome;
     
     private boolean status;
+    
     public Categoria(String nome) {
         this.nome = nome;
         this.status = true;

@@ -15,4 +15,8 @@ public class CategoriaService {
         if (categoria == null) return;
         repository.save(categoria);
     }
+
+    public Categoria getCategoriaByNome(String nome) {
+        return repository.findByNome(nome);
+    }
 }

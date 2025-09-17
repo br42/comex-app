@@ -26,7 +26,7 @@ public class CategoriaController {
 
         if(result.hasErrors()) {
             FieldError fieldError = result.getFieldError("nome");
-            String mensagem = (fieldError != null) ? "Erro: campo nome " + fieldError.getDefaultMessage() : "Erro: no campo nome, getFieldError(\"nome\") retornou null";
+            String mensagem = (fieldError != null) ? "Erro: [categoria.nome] " + fieldError.getDefaultMessage() : "Erro: No campo nome, getFieldError(\"nome\") retornou null";
             return new ResponseEntity<>(mensagem, HttpStatus.BAD_REQUEST);
         }
 
