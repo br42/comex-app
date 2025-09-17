@@ -19,4 +19,8 @@ public class CategoriaService {
     public Categoria getCategoriaByNome(String nome) {
         return repository.findByNome(nome);
     }
+
+    public Categoria getCategoriaById(long id) {
+        return repository.findById(id);
+    }
 }

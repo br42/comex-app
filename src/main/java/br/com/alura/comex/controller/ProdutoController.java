@@ -31,22 +31,19 @@ public class ProdutoController {
 
         if(result.hasErrors()) {
             String mensagem = "";
-            FieldError fieldErrorNome = result.getFieldError("nome");
-            if (fieldErrorNome != null) {
-                mensagem += "Erro: [produto.nome] " + fieldErrorNome.getDefaultMessage() + "\n";
-            }
-            FieldError fieldErrorPreco = result.getFieldError("preco");
-            if (fieldErrorPreco != null) {
-                mensagem += "Erro: [produto.preco] " + fieldErrorPreco.getDefaultMessage() + "\n";
-            }
-            FieldError fieldErrorDescricao = result.getFieldError("descricao");
-            if (fieldErrorDescricao != null) {
-                mensagem += "Erro: [produto.descricao] " + fieldErrorDescricao.getDefaultMessage() + "\n";
+            String[] campos = {"nome", "preco", "descricao", "quantidade"};
+            
+            for (String campo: campos) {
+                FieldError fieldError = result.getFieldError(campo);
+                if (fieldError != null) {
+                    mensagem += "Erro: [produto." + campo + "] " + fieldError.getDefaultMessage() + "\n";
+                }
             }
             return new ResponseEntity<>(mensagem, HttpStatus.BAD_REQUEST);
         }
 
-        Categoria categoria = categoriaService.getCategoriaByNome(request.getCategoria());
+        //Categoria categoria = categoriaService.getCategoriaByNome(request.getCategoria());
+        Categoria categoria = categoriaService.getCategoriaById(request.getCategoria());
         Produto produto = request.toProduto(categoria);
         produtoService.cadastrar(produto);
 
