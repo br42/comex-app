@@ -3,7 +3,6 @@ package br.com.alura.comex.controller;
 import br.com.alura.comex.model.Categoria;
 import br.com.alura.comex.service.CategoriaService;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.Size;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
