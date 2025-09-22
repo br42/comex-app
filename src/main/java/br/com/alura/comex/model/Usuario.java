@@ -14,8 +14,14 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import lombok.AllArgsConstructor;
+import lombok.EqualsAndHashCode;
+//import lombok.NoArgsConstructor;
 
 @Entity
+//@NoArgsConstructor
+@AllArgsConstructor
+@EqualsAndHashCode(of = "id")
 public class Usuario implements UserDetails {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(unique = true)
@@ -36,6 +42,10 @@ public class Usuario implements UserDetails {
     }
 
     public Usuario() {
+    }
+
+    public int hashCodeObj() {
+        return ((Integer)this.id.intValue()).hashCode();
     }
 
     public Long getId() {
