@@ -6,11 +6,14 @@ import br.com.alura.comex.service.CategoriaService;
 import br.com.alura.comex.service.ProdutoService;
 import jakarta.validation.Valid;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -48,5 +51,12 @@ public class ProdutoController {
         produtoService.cadastrar(produto);
 
         return new ResponseEntity<>(produto, HttpStatus.OK);
+    }
+
+    @GetMapping
+    public ResponseEntity<Object> listar(){
+        List<Produto> produtos = produtoService.listarTodos(); //.toArray(new Produto[]{});
+
+        return new ResponseEntity<>(produtos, HttpStatus.OK);
     }
 }
