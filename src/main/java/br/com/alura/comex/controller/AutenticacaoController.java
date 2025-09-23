@@ -52,6 +52,6 @@ public class AutenticacaoController {
         
         String hashSenha = passwordEncoder.encode(senha);
         
-        return ResponseEntity.ok(String.format("Hash da senha para o usuário \"%s\": \"%s\"", usuario, hashSenha));
+        return ResponseEntity.ok(String.format("Hash da senha para o login \"%s\": \"%s\"", usuario, hashSenha));
     }
 }
