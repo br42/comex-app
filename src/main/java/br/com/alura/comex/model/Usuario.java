@@ -64,6 +64,14 @@ public class Usuario implements UserDetails {
         this.email = email;
     }
 
+    public String getLogin() {
+        return this.email;
+    }
+
+    public void setLogin(String login) {
+        this.email = login;
+    }
+
     public String getSenha() {
         return senha;
     }
