@@ -44,10 +44,6 @@ public class Usuario implements UserDetails {
     public Usuario() {
     }
 
-    public int hashCodeObj() {
-        return ((Integer)this.id.intValue()).hashCode();
-    }
-
     public Long getId() {
         return id;
     }

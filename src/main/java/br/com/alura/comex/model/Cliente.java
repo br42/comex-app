@@ -1,7 +1,9 @@
 package br.com.alura.comex.model;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -49,8 +51,27 @@ public class Cliente {
     private String cep;
 
     @NotNull
-    @OneToOne
+    @OneToOne(cascade=CascadeType.ALL, fetch=FetchType.LAZY)
     private Usuario usuario;
+
+    public Cliente(@NotBlank @NotNull String cpf, @NotBlank @NotNull String nome,
+            @NotBlank @NotNull String email, @NotBlank @NotNull String telefone, @NotBlank @NotNull String logradouro,
+            @NotBlank @NotNull String bairro, @NotBlank @NotNull String cidade, @NotBlank @NotNull String estado,
+            @NotBlank @NotNull String cep, @NotNull Usuario usuario) {
+        this.cpf = cpf;
+        this.nome = nome;
+        this.email = email;
+        this.telefone = telefone;
+        this.logradouro = logradouro;
+        this.bairro = bairro;
+        this.cidade = cidade;
+        this.estado = estado;
+        this.cep = cep;
+        this.usuario = usuario;
+    }
+
+    public Cliente() {
+    }
 
     public Long getId() {
         return id;
