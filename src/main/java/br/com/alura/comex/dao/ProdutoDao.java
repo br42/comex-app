@@ -28,7 +28,8 @@ public class ProdutoDao {
             comando.execute();
             Long idGerado = DatabaseUtils.recuperaIdGerado(comando);
             produto.setId(idGerado);
-            
+
+            insereCategoriasProduto(produto);
         } catch (SQLException e) {
             throw new RuntimeException("Erro ao salvar produto.", e);
         }
@@ -44,6 +45,10 @@ public class ProdutoDao {
             comando.setLong(4, produto.getId());
 
             comando.execute();
+
+            // Atualiza as categorias associadas ao produto
+            excluiCategoriasProduto(produto);
+            insereCategoriasProduto(produto);
         } catch (SQLException e) {
             throw new RuntimeException("Erro ao atualizar produto.", e);
         }
@@ -176,7 +181,6 @@ public class ProdutoDao {
         produto.setDescricao(resultSet.getString("produto.descricao"));
         produto.setPreco(resultSet.getDouble("produto.preco"));
 
-        insereCategoriasProduto(produto);
         return produto;
     }
 }
